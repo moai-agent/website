@@ -238,8 +238,8 @@ export const STEPS: Step[] = [
     label: "Context",
     backdrop: { kind: "photo", src: "/media/gutted-tv.webp" },
     heading: "Context you can audit.",
-    note: "Each agent's instructions are a file in your repo. ahu writes its skills there too, for you to review and commit.",
-    // ahu agents and ahu setup in the cmux terminal (see harnessFrames.ts).
+    note: "Each agent's instructions are a file in the repository, available for review alongside the code.",
+    // ahu agents in the cmux terminal (see harnessFrames.ts).
     tab: "~/example/app",
     frames: CONTEXT_FRAMES,
     cols: CONTEXT_COLS,
@@ -249,11 +249,6 @@ export const STEPS: Step[] = [
       key("@builder 1.2.0     codex        gpt-6-astra           .agents/ahu/agents/builder.md"),
       key("@researcher 1.0.0  antigravity  gemini-3.1-pro-high   .agents/ahu/agents/researcher.md"),
       key("@reviewer 1.1.0    opencode     ollama/glm-5.3:cloud  .agents/ahu/agents/reviewer.md"),
-      gap,
-      cmd("ahu setup"),
-      out("Configured MCP access for detected harnesses"),
-      out("Installed project skills and created harness dev agents"),
-      out("Updated ahu.lock for review"),
     ],
   },
   {
@@ -277,5 +272,3 @@ export const STEPS: Step[] = [
     ],
   },
 ];
-
-export const REPO_URL = "https://github.com/moai-agent/ahu";

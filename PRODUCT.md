@@ -12,7 +12,7 @@ Developers who already run coding agents (Claude Code, Codex, OpenCode, Antigrav
 
 ## Product Purpose
 
-moai-agent.com is the public home of `ahu`, a Rust CLI that launches repository-defined coding agents in fresh Git worktrees, in the current terminal, through an optional session-host plugin, or unattended in headless mode. The site explains why ahu exists, how it works, and when it is worth trying. Success: a visiting developer understands the mechanism (repo-pinned agent identity + separate Git worktree per task + context kept in the repository), gets curious, and goes to the GitHub repo to try it and give feedback.
+moai-agent.com is the public home of `ahu`, a Rust CLI that launches repository-defined coding agents in fresh Git worktrees, in the current terminal, through an optional session-host plugin, or unattended in headless mode. The site explains why ahu exists, how it works during closed beta. Success: a visiting developer understands the mechanism (repo-pinned agent identity + separate Git worktree per task + context kept in the repository), and understands that public access is coming soon.
 
 ## Positioning
 
@@ -31,8 +31,7 @@ An ahu agent is a named, reviewable identity (name, harness, exact model, instru
 - Prompt delivery in nonce-bearing sections (contract, state, instructions, task); prompt text, not an enforced system prompt.
 - Headless child dispatch requires explicit host grants.
 - Harness authentication stays native. Optional decision services may use explicitly configured credentials. ahu installs no harnesses; plugin grants are not OS confinement.
-- Public at https://github.com/moai-agent/ahu, pre-1.0. Install: `cargo install --git https://github.com/moai-agent/ahu --tag <latest release> --locked`; the site resolves the tag from the latest GitHub release at build time and rebuilds daily. Call it early; make no stability claims.
-- The site's job is to send developers to the GitHub repo to try ahu and give feedback.
+- Ahu is in closed beta; public access is coming soon. Product source repositories are private. The public website has no installation or setup guidance or links to private repositories.
 - One page for as long as possible. Static export (Next.js `output: "export"`) on GitHub Pages; no backend.
 
 ## Brand
@@ -76,7 +75,7 @@ TLDR: ahu launches named coding agents, each pinned to its harness and model, in
 
 ## Evidence on Hand
 
-- Public ahu README (install, everyday use, agent table, command table).
+- Previously published ahu command examples and product descriptions.
 - Historical synthetic walkthrough command syntax: `ahu @agent [prompt]` (no prompt opens the launcher with the agent preselected), the backward-compatible `ahu launch @agent`, `ahu doctor`, `ahu agents` with drift status, and compact `ahu tasks`.
 - Licensed or13.io media library (videos and photographs in `public/media/`).
 - Examples on the site are synthetic: never publish real task IDs, terminal output, execution traces, or local paths.
@@ -101,7 +100,7 @@ Do not imply cmux, GitHub, automatic issue synchronization or a provider registr
 is part of core. Harness adapters remain compiled into ahu today.
 
 The plugin section describes the v0.11 release candidate until publication is
-verified. The install command must continue to select a published tag. Historical
+verified. Historical
 synthetic terminal artwork is illustrative, not a certification of current
 harness versions or full telemetry coverage. Missing usage/cost observations are
 unknown, not zero. No live task or private roadmap content belongs on the site.

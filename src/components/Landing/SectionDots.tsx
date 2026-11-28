@@ -8,7 +8,7 @@ const SECTIONS = [
   ...STEPS.map((s) => ({ id: s.id, label: s.label })),
   { id: "plugins", label: "Plugins" },
   { id: "network", label: "Network" },
-  { id: "install", label: "Install" },
+  { id: "about", label: "About" },
 ];
 
 /** or13.io-style section dots on the right edge. */

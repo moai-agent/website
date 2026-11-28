@@ -8,7 +8,7 @@ import { AHU_VERSION, type Line, type Step } from "./transcript";
  * One xterm.js terminal per step, after or13.io's XtermTerminal. It types the
  * step's illustrative (synthetic) ahu session when it scrolls into view, then
  * leaves a prompt: the step's own command replays the example, `help`
- * explains, and anything else points at installing ahu. The static transcript underneath is
+ * explains, and anything else explains the example boundary. The static transcript underneath is
  * what renders without JavaScript and what screen readers read.
  */
 
@@ -206,7 +206,7 @@ export default function StepTerminal({
           else if (cmd && command && cmd === command) {
             for (const line of lines.slice(lines.findIndex((l) => l.kind === "cmd") + 1)) print(line);
           } else if (cmd)
-            print({ kind: "out", text: `${cmd.split(" ")[0]}: not in this example. Install ahu to run it for real.` });
+            print({ kind: "out", text: `${cmd.split(" ")[0]}: not in this example. This terminal only replays illustrative examples.` });
           term!.write(PROMPT);
         } else if (data === "\x7f" || data === "\b") {
           if (input) {

@@ -205,7 +205,7 @@ A cool, faintly cyan-grey ramp from black to bone (hue around 205 to 229, chroma
 
 ### Neutral
 - **Ground** (ground): the page background, the hero, the footer, the browser theme colour. Pure black, so the particles read as light.
-- **Panel** (panel): terminal and install-command surfaces. One step off black, just enough to hold a hairline.
+- **Panel** (panel): terminal surfaces. One step off black, just enough to hold a hairline.
 - **Rule** (rule): every hairline (panel borders, the terminal title-bar divider, the top-bar link border, the footer top rule, the copy-button divider), the copy button's hover fill, and the page scrollbar thumb.
 - **Bone** (bone): headings, the hero line, typed commands, the terminal caret, the filled call-to-action, the active section dot, and network-map edges and rings. A cool near-white.
 - **Ash** (ash): margin-note prose, terminal output lines, secondary labels (wordmark label, scroll cue, dot labels), idle section dots. About 8.2:1 on panel.
@@ -229,16 +229,16 @@ A cool, faintly cyan-grey ramp from black to bone (hue around 205 to 229, chroma
 
 ### Hierarchy
 - **Display** (mono 700, clamp(4.5rem, 14vw, 6rem), line-height 1, tracking 0.12em with a matching text-indent so it centres optically): the `ahu` wordmark only, carrying the RGB tear and a black legibility halo rather than the glow.
-- **Headline** (mono 700, clamp(2rem, 4.4vw, 3.5rem), 1.05, 0.02em, max 18ch, glow): the closing call ("It's early. Try it.").
+- **Headline** (mono 700, clamp(2rem, 4.4vw, 3.5rem), 1.05, 0.02em, max 18ch, glow): the closing call ("Closed beta. Coming soon.").
 - **Title** (mono 700, clamp(1.5rem, 2.4vw, 2.125rem), 1.15, 0.02em, balanced wrap, glow): the network heading (max 16ch). Step titles use clamp(1.375rem, 2vw, 1.875rem) so they fit the copy column in two lines.
 - **Lead** (Lexend 400, clamp(1.05rem, 2.2vw, 1.35rem), balanced wrap): the single line under the wordmark.
 - **Body** (Lexend 400, 1.0625rem, 1.6, pretty wrap, max 36ch beside the terminal, 44ch when stacked, 34ch in the network copy): story sentences, in ash.
-- **Body small** (Lexend 400, 0.9375rem, max 60ch): requirements line under the install command.
+- **Body small** (Lexend 400, 0.9375rem, max 60ch): closed beta status in the closing section.
 - **Label** (Lexend 400, 0.875rem): the scroll cue.
 - **Button** (mono 700, 1rem, 0.04em): the call-to-action.
 - **Mono label** (mono 400, 0.875rem, 0.04em): the top-bar GitHub link and the copy button; dot labels use it at 0.75rem.
 - **Wordmark label** (mono 400, 0.875rem, 0.2em tracking, ash): the `moai-agent` name in the top bar.
-- **Mono** (400, 0.8125rem, 1.6, tabular numerals): terminal output; 0.875rem in the install field, 0.75rem in the terminal title bar and inline mobile excerpts; 11 to 12px on the network canvas.
+- **Mono** (400, 0.8125rem, 1.6, tabular numerals): terminal output; 0.75rem in the terminal title bar and inline mobile excerpts; 11 to 12px on the network canvas.
 - **Caption** (Lexend 400, 0.8125rem, dim): footer, provenance and the network source line.
 
 ### Named Rules
@@ -253,10 +253,10 @@ A single scrolling column framed by a fluid gutter with content capped at 1320px
 - **Hero:** exactly one small viewport tall (100svh), black, centred wordmark and line over a blurred radial black scrim, top bar absolutely positioned over it, scroll cue pinned to the bottom (respecting the safe-area inset). The whole hero is the moai's drag surface (grab cursor, vertical pan left to the browser); the top bar passes pointer events through except on its link.
 - **Steps:** each step is its own two-column grid, copy 2fr and terminal 3fr, at least one viewport tall, with its artwork full-bleed behind it.
 - **Network:** a two-column grid, copy 2fr and map 3fr, vertically centred, clamp(96px, 16vh, 180px) above; the source caption sits under the map.
-- **Close:** generous air above (clamp(120px, 22vh, 220px)) and below (clamp(96px, 16vh, 160px)); headline, then 40px, install field (max 760px), 16px, requirements, 56px, call-to-action.
-- **Section dots:** fixed at the vertical centre of the right edge (clamp(12px, 2vw, 32px) in), one per section (ahu, Session, Network, Install), 14px apart. The active dot follows whichever section crosses the viewport's middle.
-- **Footer:** one row, name left and GitHub right, hairline top rule.
-- **Below 900px:** grids collapse to one column. Step copy stacks above its terminal with 96px vertical padding, and the install field stacks with the copy button below it.
+- **Close:** generous air above (clamp(120px, 22vh, 220px)) and below (clamp(96px, 16vh, 160px)); headline, then closed beta status and an in-page link to the illustrative session.
+- **Section dots:** fixed at the vertical centre of the right edge (clamp(12px, 2vw, 32px) in), one per section (ahu, Session, Network, About), 14px apart. The active dot follows whichever section crosses the viewport's middle.
+- **Footer:** one row, name left and Back to top right, hairline top rule.
+- **Below 900px:** grids collapse to one column. Step copy stacks above its terminal with 96px vertical padding.
 - **Below 640px:** the section dots are hidden.
 
 **The One Idea Per Viewport Rule.** On wide screens each step of the story gets a full viewport of scroll and a single heading plus one sentence. Add a step, not a paragraph.
@@ -275,24 +275,22 @@ Flat surfaces over dark media. Depth comes from the asset behind each section an
 
 ## Shapes
 
-Square. Every panel, field, button and link has a 0 corner: the terminal, the install field and its copy button, the top-bar link and the call-to-action. Borders are 1px hairlines in rule. The two exceptions are functional: the section dots are circles (50%), and the focus ring is 2px handle blue, offset 3px, with a 2px corner.
+Square. Every panel, field, button and link has a 0 corner: the terminal, the top-bar link and the call-to-action. Borders are 1px hairlines in rule. The two exceptions are functional: the section dots are circles (50%), and the focus ring is 2px handle blue, offset 3px, with a 2px corner.
 
 **The Square Corner Rule.** If a new surface needs a corner radius to look finished, it is the wrong surface. Only dots are round.
 
 ## Components
 
 ### Buttons
-Quiet and direct: square buttons that point at GitHub.
-- **Primary (call to action):** filled bone with black mono 700 text, 16px 24px, GitHub mark before and arrow after, with the soft bone glow. One per page, in the close.
+Quiet and direct: square buttons that link to the session preview.
+- **Primary (call to action):** filled bone with black mono 700 text, 16px 24px, with the soft bone glow. One per page, in the close.
 - **Hover / Focus:** the arrow gap opens from 12px to 18px over 300ms on the expo-out curve and the glow widens; focus is the shared blue ring.
-- **Ghost (top bar):** 55% black over the moai with a rule hairline, 8px 14px, mono label with glow, GitHub mark plus "GitHub"; hover turns the border bone and brightens the glow over 200ms.
-- **Copy (inside the install field):** transparent, hairline divider, label swaps to "Copied" or "Select and copy" for 2s with a polite live-region announcement; hover fills with rule and picks up the glow.
+- **Ghost (top bar):** 55% black over the moai with a rule hairline, 8px 14px, mono label with glow, "Explore ahu"; hover turns the border bone and brightens the glow over 200ms.
 
 ### Inputs / Fields
-- **Install command field:** a square, panel-coloured, hairline-bordered mono row: red `$ `, the command (breaking only between arguments), and the copy button. Not an editable input; it is a copyable command.
 
 ### Navigation
-- **Top bar:** absolutely positioned over the hero, 18px vertical padding at the gutter. Mono wordmark label left in ash; ghost GitHub link right.
+- **Top bar:** absolutely positioned over the hero, 18px vertical padding at the gutter. Mono wordmark label left in ash; ghost session link right.
 - **Section dots:** 8px ash circles at 40% opacity (80% on hover). The active dot turns bone, scales to 1.3 and takes a blue halo, and carries `aria-current`. Each dot's mono label (0.75rem, ash) fades in to its left on hover or focus. Styled after or13.io's slide nav.
 - **Scroll cue:** "Watch a session" with a down arrow that nudges 4px every 2.4s.
 
@@ -305,7 +303,7 @@ Every step has its own xterm.js emulator playing a synthetic example in a square
 - **Harness picker (`#invocation`):** the terminal is drawn as a cmux window (`#1e1e1e`, JetBrains Mono, Ghostty's default font) whose tab strip is the picker, styled as cmux draws it: a terminal glyph and title per tab, the active tab with a blue top edge and a close mark, the pane tools at the right. Each tab shows the same ahu headless hand-off (`ahu @agent --headless --background --prompt-file …`, ahu's two progress lines, a one-line reply naming the other harness and model). All four play captured frames (`harnessFrames.ts`, rendered by `FrameTerminal` as HTML cells) in each harness's own colours, header and chrome, in three beats: the shell running `ahu <harness>` with ahu's own coordinator line naming the flags it passed, the harness in that mode with the hand-off typed, then the result. Permissions are shown only as each harness shows them (Claude Code's `⏵⏵ bypass permissions on` footer, Codex's `permissions: YOLO mode` header); no permission UI is invented, and `ahu opencode`, which passes no flags, prints no coordinator line. OpenCode paints its own `#0a0a0a` screen over the terminal's. Block elements, rules and box corners are drawn as cell geometry, as Ghostty does, and every non-ASCII glyph gets an exact cell so fallback fonts never shift the grid; the font scales so 88 columns always fit. Paths, accounts and projects are placeholders (`~/example/app`, `you@example.com`, `example-project`). Arrow keys move between tabs; the choice is remembered per browser.
 - **Theme:** the landing tokens as truecolor escapes. Command in bone after a red `$ `, output in ash, agent handles in blue, warnings in red, on the panel colour. Atkinson Hyperlegible Mono, 13px (12px for tables, 11px on phones), line height 1.4, blinking block cursor. Lines break at spaces, never mid-word, with continuation rows hanging under the line's indent or bullet; a finished session redraws when the width changes.
 - **Playback:** built 400px before it reaches the viewport. When 35% visible it types the command two characters every 16ms, then prints each output line 45ms apart. The terminal is sized to its wrapped transcript, so it never needs to scroll and never traps the wheel.
-- **Replay shell:** afterwards a prompt waits. The step's own command replays the recording, `help` says what this is, `clear` clears, and anything else answers "not in this recording. Install ahu to run it for real." Nothing is executed.
+- **Replay shell:** afterwards a prompt waits. The step's own command replays the recording, `help` says what this is, `clear` clears, and anything else answers "not in this recording. This terminal only replays illustrative examples." Nothing is executed.
 - **Fallbacks:** the same transcript renders as a static `<pre>` without JavaScript, and stays in the DOM as sr-only text for screen readers. Reduced motion prints everything at once.
 
 ### Network Map (signature)
@@ -324,7 +322,7 @@ Every section carries at most one background image or major artwork, and no asse
 | Context you can audit `#context` | *Gutted* (or13.io `gutted-tv`) photo |
 | Pick agents on evidence `#evals` | *Landfill* (or13.io `landfill`) video |
 | Network map `#network` | none. The visual stands on its own |
-| Install `#install` | none |
+| About `#about` | none |
 
 Videos are 1280px, 20–27s forward-then-reverse loops (WebM + MP4 + poster), and photos are 1600px WebP. Both are graded with or13.io's recipe (saturate 0.4, brightness 0.42, contrast 1.2) under the vignette and a flat 50% black shade. They load nothing until their section is on screen. Reduced-motion visitors get the poster. Never add scan lines, flicker, or a second texture to a section that already has its artwork.
 
@@ -347,7 +345,7 @@ The `ahu` display mark with two pseudo-element copies (red-shifted and blue-shif
 - **Do** stop rendering anything expensive that is offscreen, as the moai, the map and the cave loop do.
 
 ### Don't:
-- **Don't** add cards, feature grids, or boxed marketing sections; the only bordered surfaces are the terminal, the install field and the top-bar link.
+- **Don't** add cards, feature grids, or boxed marketing sections; the only bordered surfaces are the terminal and the top-bar link.
 - **Don't** use icons beyond the authored GitHub mark and arrow, and never emoji as icons.
 - **Don't** set prose sentences in mono, or paste real task IDs, terminal output, execution traces, or local paths into the site.
 - **Don't** give any section a second asset, or give the close one.

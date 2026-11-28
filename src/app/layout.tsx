@@ -28,7 +28,7 @@ const term = JetBrains_Mono({
 const SITE_URL = "https://moai-agent.com";
 const TITLE = "moai-agent / ahu";
 const DESCRIPTION =
-  "ahu launches named coding agents, each pinned to its harness and model, in a fresh Git worktree per task.";
+  "Ahu is in closed beta. Public access is coming soon. Preview named coding agents, pinned harnesses and models, and a Git worktree per task.";
 
 // Generated into public/ by scripts/generate-og.tsx during `bun run build`.
 const OG_IMAGE = {

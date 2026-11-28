@@ -702,44 +702,6 @@ h2:hover .anchor,
   text-wrap: balance;
 }
 
-.install {
-  display: flex;
-  align-items: stretch;
-  max-width: 760px;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.875rem;
-}
-
-.install code {
-  flex: 1;
-  min-width: 0;
-  padding: 16px 18px;
-  font: inherit;
-}
-
-.install code span {
-  white-space: nowrap;
-}
-
-.install-copy {
-  flex: none;
-  min-width: 7.5em;
-  padding: 0 18px;
-  border: 0;
-  border-left: 1px solid var(--rule);
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 200ms var(--ease-out);
-}
-
-.install-copy:hover {
-  background: var(--rule);
-  text-shadow: var(--glow);
-}
-
 .close-needs {
   margin: 16px 0 56px;
   max-width: 60ch;
@@ -874,13 +836,11 @@ h2:hover .anchor,
     margin-top: 12px;
   }
 
-  .install {
-    flex-direction: column;
-  }
+}
 
-  .install-copy {
-    padding: 12px 18px;
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-  }
+.hero-status {
+  margin-top: 24px;
+  color: var(--ash);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
 }

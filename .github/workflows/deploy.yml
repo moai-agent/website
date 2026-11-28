@@ -3,9 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Rebuild daily so the install command picks up new ahu releases.
-  schedule:
-    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,15 +29,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Test release command boundary
-        run: bun test src/components/Landing/latestRelease.test.js
+      - name: Type check
+        run: bun run lint
 
       # `next build` type-checks as part of the build.
       - name: Build static export
         run: bun run build
-        env:
-          # Authenticates the latest-release lookup (read-only, public repo).
-          GITHUB_TOKEN: ${{ github.token }}
 
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

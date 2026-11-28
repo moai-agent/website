@@ -33,8 +33,8 @@ visual rules.
 
 The plugin architecture section previews v0.11 and describes current-terminal
 and headless execution without cmux or GitHub. External skills/plugins own those
-integrations. Until v0.11 is published, keep its preview label and the distinction
-from the install command, which resolves a published release. Historical terminal
+integrations. Ahu is in closed beta, with public access coming soon. The website
+contains no ahu installation or setup guidance or links to private source repositories. Historical terminal
 artwork does not certify current harness compatibility or complete token costs.
 
 ## Develop
@@ -59,9 +59,10 @@ export and publishes `./out` to GitHub Pages. `public/CNAME` pins the custom
 domain to `moai-agent.com`. Pages must already be configured in repository settings.
 Build jobs have read-only repository access; only the deployment job receives
 Pages and identity-token permissions. Action commits and Bun are pinned.
-The release lookup refuses redirects and times out after ten seconds; CI fails
-if it cannot resolve a published release. Local fallback uses a verified published
-tag rather than the historical artwork version.
+No release lookup or cross-repository token is needed to build the site.
+The website repository is public for GitHub Pages hosting; ahu source repositories
+remain private. Configure Pages to use GitHub Actions and the custom domain
+`moai-agent.com`, then enable HTTPS after certificate provisioning.
 
 ## Media
 
