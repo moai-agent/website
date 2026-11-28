@@ -844,3 +844,47 @@ h2:hover .anchor,
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.875rem;
 }
+
+/* Public closed-beta overview. Session components remain available in source. */
+.vision {
+  max-width: 1000px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(96px, 16vh, 180px) var(--gutter);
+  scroll-margin-top: 24px;
+}
+
+.vision h2 {
+  margin: 0 0 48px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: var(--glow);
+}
+
+.vision h3 {
+  margin: 0 0 24px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.vision ol {
+  list-style: decimal;
+  padding-left: 1.75em;
+  max-width: 65ch;
+  color: var(--ash);
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.vision li {
+  padding-left: 0.5em;
+  margin-bottom: 24px;
+}
+
+.vision li::marker {
+  color: var(--bone);
+  font-family: var(--font-mono), ui-monospace, monospace;
+}

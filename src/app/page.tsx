@@ -1,8 +1,6 @@
 import HeroMoai from "@/components/Landing/HeroMoai";
 import HeroTagline from "@/components/Landing/HeroTagline";
 import SectionDots from "@/components/Landing/SectionDots";
-import Network from "@/components/Landing/Network";
-import Steps from "@/components/Landing/Steps";
 import "@/components/Landing/landing.css";
 
 function Arrow({ down = false }: { down?: boolean }) {
@@ -31,8 +29,8 @@ export default function Home() {
 
       <header className="topbar">
         <span className="topbar-name">moai-agent</span>
-        <a href="#session" className="topbar-link">
-          Explore ahu
+        <a href="#vision-mission" className="topbar-link">
+          Vision &amp; mission
         </a>
       </header>
 
@@ -46,47 +44,27 @@ export default function Home() {
             <HeroTagline />
             <p className="hero-status">Closed beta · Coming soon</p>
           </div>
-          <a href="#session" className="hero-cue">
-            Watch a session
+          <a href="#vision-mission" className="hero-cue">
+            Vision &amp; mission
             <Arrow down />
           </a>
         </section>
 
-        <div id="session">
-          <Steps />
-        </div>
-
-        <section className="step step--wide" id="plugins" aria-labelledby="plugins-heading">
-          <div className="step-copy">
-            <h2 id="plugins-heading">Small core. Optional integrations.</h2>
-            <p>
-              Ahu v0.11 keeps harness coordination, task state,
-              Git worktrees, MCP, and evaluation in ahu. Run agents in your current
-              terminal or headless. Optional integrations support cmux terminal
-              workspaces and GitHub issue workflows. Neither service is required.
-            </p>
-            <p>
-              Skills use existing CLIs; executable plugins provide structured integrations.
-              Worktrees separate changes; they are not security sandboxes.
-              Enabled plugins run as local code with your user’s access.
-            </p>
-          </div>
-        </section>
-
-        <Network />
-
-        <section className="close" id="about" aria-labelledby="close-heading">
-          <h2 id="close-heading">Closed beta. Coming soon.</h2>
-          <p className="close-needs">
-            Ahu is in closed beta. Public access is coming soon. Explore a preview of repository-defined agents and coordinated work.
-          </p>
-          <a href="#session" className="close-link">Explore the session</a>
+        <section className="vision" id="vision-mission" aria-labelledby="vision-heading">
+          <h2 id="vision-heading">Vision &amp; mission</h2>
+          <h3>Design Principles:</h3>
+          <ol>
+            <li>Frontier Labs and their stock harnesses will always be the best agentic platforms.</li>
+            <li>Expertise in multiple agentic platforms and with agentic design patterns creates highest job security.</li>
+            <li>Economic use of personal plan&apos;s accross multiple providers</li>
+            <li>Protecting myself from context drift and authentication / account changes</li>
+            <li>MCP &amp; Skills are moving too quickly to be considered in isolation</li>
+          </ol>
         </section>
       </main>
 
       <footer className="footer">
         <span>moai-agent</span>
-        <span>Terminal sessions are illustrative.</span>
         <a href="#top">Back to top</a>
       </footer>
     </div>

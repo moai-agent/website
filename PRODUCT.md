@@ -1,5 +1,12 @@
 # Product
 
+
+Current public page: the landing hero and a Vision & mission section containing
+five design principles. Ahu remains in closed beta, with public access coming soon.
+The session walkthrough, integrations, network map, and former closing section
+are retained in source but are not rendered or linked on the public page.
+Older detailed descriptions below document those retained components.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform

@@ -1,5 +1,6 @@
 ---
 name: moai-agent / ahu
+
 description: Illustrative ahu terminal sessions in or13.io's phosphor neutrals, under a particle moai on a black ground.
 colors:
   signal-red: "oklch(0.68 0.19 28)"
@@ -131,6 +132,12 @@ components:
 ---
 
 # Design System: moai-agent / ahu
+
+Current public page: the landing hero and a Vision & mission section containing
+five design principles. Ahu remains in closed beta, with public access coming soon.
+The session walkthrough, integrations, network map, and former closing section
+are retained in source but are not rendered or linked on the public page.
+Older detailed descriptions below document those retained components.
 
 Scope: this records the site's only page, `/` (`src/app/page.tsx`, `src/components/Landing/` with its tokens on `.landing` in `landing.css`, fonts in `src/app/layout.tsx`, glitch keyframes in `src/app/globals.css`, the particle head in `src/components/Globe/`). The site stays a single page.
 

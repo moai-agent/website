@@ -1,5 +1,12 @@
 # moai-agent.com
 
+
+Current public page: the landing hero and a Vision & mission section containing
+five design principles. Ahu remains in closed beta, with public access coming soon.
+The session walkthrough, integrations, network map, and former closing section
+are retained in source but are not rendered or linked on the public page.
+Older detailed descriptions below document those retained components.
+
 The home of [ahu](https://github.com/moai-agent/ahu), and the site's only page.
 A GPU particle moai (drag it to rotate and glitch) opens the page. Each step
 below is its own linkable section with a replayable xterm.js terminal playing an

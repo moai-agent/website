@@ -1,14 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { STEPS } from "./transcript";
 
 const SECTIONS = [
   { id: "top", label: "ahu" },
-  ...STEPS.map((s) => ({ id: s.id, label: s.label })),
-  { id: "plugins", label: "Plugins" },
-  { id: "network", label: "Network" },
-  { id: "about", label: "About" },
+  { id: "vision-mission", label: "Vision & mission" },
 ];
 
 /** or13.io-style section dots on the right edge. */
