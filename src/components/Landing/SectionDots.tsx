@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 
 const SECTIONS = [
   { id: "top", label: "ahu" },
-  { id: "vision-mission", label: "Vision & mission" },
+  { id: "vision", label: "Vision" },
+  { id: "how-it-works", label: "How ahu works" },
 ];
 
 /** or13.io-style section dots on the right edge. */

@@ -845,46 +845,149 @@ h2:hover .anchor,
   font-size: 0.875rem;
 }
 
-/* Public closed-beta overview. Session components remain available in source. */
+/* A spacious, left-aligned overview beneath the landing hero. */
 .vision {
-  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   min-height: 100svh;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
   padding: clamp(96px, 16vh, 180px) var(--gutter);
   scroll-margin-top: 24px;
+  text-align: left;
 }
 
-.vision h2 {
-  margin: 0 0 48px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  text-shadow: var(--glow);
-}
-
-.vision h3 {
-  margin: 0 0 24px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.vision ol {
-  list-style: decimal;
-  padding-left: 1.75em;
-  max-width: 65ch;
+.vision-eyebrow {
+  margin: 0 0 clamp(24px, 4vw, 40px);
   color: var(--ash);
-  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-wrap: wrap;
+}
+
+.vision-statement {
+  width: 100%;
+  color: var(--ash);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   line-height: 1.7;
+  text-wrap: wrap;
 }
 
-.vision li {
-  padding-left: 0.5em;
-  margin-bottom: 24px;
+.vision-statement p {
+  max-width: none;
+  margin: 0;
 }
 
-.vision li::marker {
+.vision-subheading {
+  max-width: none;
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  color: var(--bone);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+
+.vision-values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  margin: clamp(48px, 6vw, 80px) 0;
+  padding: 0;
+  width: 100%;
+}
+
+.vision-values li {
+  padding: 0;
+  text-wrap: wrap;
+}
+
+.vision-values h4 {
+  margin: 0 0 12px;
   color: var(--bone);
   font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  font-weight: 600;
 }
+
+.vision-statement .vision-closing {
+  max-width: none;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(40px, 6vw, 64px);
+}
+
+@media (max-width: 900px) {
+  .vision-values {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: none;
+  }
+}
+
+/* A living protocol graph. Labels are HTML; edges and particles are canvas. */
+.coordination { padding: 80px var(--gutter) 104px; scroll-margin-top: 32px; }
+.coordination-heading h2 { margin: 0 0 20px; font: 700 clamp(1.75rem, 3vw, 3rem)/1.2 var(--font-mono), monospace; text-wrap: balance; }
+.coordination-figure { margin: 36px 0 0; }
+.protocol-network { position: relative; width: 100%; height: clamp(820px, 85vh, 1000px); min-height: 820px; isolation: isolate; }
+.protocol-network canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.network-label { position: absolute; transform: translateX(-50%); margin-top: 24px; width: 220px; text-align: center; pointer-events: none; }
+.network-label h3 { margin: 0 0 6px; font: 700 1rem/1.4 var(--font-mono), monospace; color: var(--bone); }
+.network-label p { margin: 5px 0; color: var(--ash); font: 400 .875rem/1.5 var(--font-mono), monospace; }
+.network-label h3, .network-label p, .network-label > span { text-shadow: 0 1px 3px #000, 0 0 8px #000, 0 0 16px #000; }
+.network-detail { display: block; color: var(--ash); font: 400 .75rem/1.5 var(--font-mono), monospace; }
+.network-label.node-server { margin-top: 36px; width: 280px; }
+.node-server h3 { font-size: 1.375rem; color: var(--blue); }
+.node-task { width: 190px; margin-top: 18px; }
+.node-task h3 { font-size: .875rem; }
+.network-label .network-repo-path,
+.network-label .network-worktree { font-size: .75rem; overflow-wrap: anywhere; }
+.coordination figcaption { color: var(--ash); max-width: 110ch; font-size: .875rem; line-height: 1.7; margin-top: 16px; }
+@media (min-width: 761px) and (max-width: 1050px) {
+  .network-label { width: 170px; }
+  .network-label p { font-size: .8125rem; }
+  .node-task { width: 148px; }
+}
+@media (max-width: 760px) {
+  .coordination { padding-top: 64px; padding-bottom: 80px; }
+  .protocol-network { height: auto; aspect-ratio: 480 / 1960; min-height: 1800px; }
+  .network-label { width: 160px; }
+  .network-label.node-server { width: 140px; }
+  .network-label h3 { font-size: .875rem; }
+  .network-label p { font-size: .8125rem; }
+  .node-server h3 { font-size: .875rem; }
+  .node-task { width: 150px; }
+}
+
+.network-label .network-harness { min-height: 1.5em; margin-bottom: 0; }
+.network-label .network-model { margin-top: 2px; color: var(--bone); }
+
+.network-label.node-core,
+.network-label.node-app,
+.network-label.node-plugins { margin-top: 30px; width: 160px; }
+@media (max-width: 760px) {
+  .network-label { width: 148px; }
+  .network-label.node-core,
+  .network-label.node-app,
+  .network-label.node-plugins { width: 140px; }
+}
+
+.network-label .network-role {
+  margin-top: 6px;
+  min-height: 3em;
+  color: var(--ash);
+  font-size: .75rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.network-label.node-plugin { width: 170px; margin-top: 28px; }
+.network-label.node-plugin p { font-size: .75rem; }
+@media (max-width: 760px) { .network-label.node-plugin { width: 140px; } }
